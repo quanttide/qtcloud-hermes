@@ -1,0 +1,64 @@
+# 技能治理规则表（规则引擎的输入）。
+#
+# 判据在代码里，口径在这里。改阈值、加同题词，只改这张表——不用碰 Python。
+# 与 secrets.toml 同构：规则是数据，引擎是代码。
+#
+# 字段：
+#   limits.*            体量口径。main_* 是触发成本（只有 SKILL.md 进上下文）；
+#                       total_* 只作信息项，**不作违规**（搬进 references 后总量必然不减反增）
+#   roots.*             扫哪里。repo_globs 用 glob，找到几个算几个
+#   ownership.*         归属判定来源：stock 看 .bundled_manifest，外部套件看软链
+#   refs.*              整洁度判据的可调项
+#   [[drift.topic]]     同题词：一条判据被写进多个技能时检测用。words 任一命中即算该技能讲了这件事
+#
+# 纪律：
+#   1. 阈值只调这里。代码里的 200 / 10000 是兜底缺省值，不参与判定优先级（TOML 优先）
+#   2. 同题词宁少不宁多：一个词横跨两件事会让 drift 天天报假阳性，报几次就没人看了
+#   3. 新发现的重复都该落成这里的一条 topic
+
+[limits]
+main_lines = 200
+main_chars = 10000
+description_first_sentence_chars = 30
+description_max_chars = 80
+total_lines_informational = 500
+shell_chars = 40
+
+[roots]
+hermes_skills = "~/.hermes/skills"
+profiles = "~/.hermes/profiles"
+repo_globs = [
+  "~/repos/*/.agents/skills",
+  "~/repos/*/*/.agents/skills",
+  "~/repos/*/*/*/.agents/skills",
+]
+
+[ownership]
+bundled_manifest = ".bundled_manifest"
+usage_file = ".usage.json"
+
+[refs]
+broken_markers = ["上表", "上述", "如上", "见上文", "下节", "前文", "前面那", "同下"]
+
+[[drift.topic]]
+name = "领域建模"
+# 「业务域建模」这个词太宽：它也会出现在「已提炼成案例」这类指针里，造成假阳性。
+words = ["从职能域提取", "重组成子领域", "聚合最小化"]
+
+[[drift.topic]]
+name = "发布纪律"
+# CHANGELOG / 分层提交 这类是通用词，单独出现说明不了任何事：要求同时出现才算。
+match = "all"
+words = ["分层提交", "三层推送"]
+
+[[drift.topic]]
+name = "技能体量口径"
+words = ["渐进披露", "SKILL.md 正文 ≤", "200 行"]
+
+[[drift.topic]]
+name = "会话归档落点"
+words = ["归档目录", "会话流水", "qtcloud-hermes 导出"]
+
+[[drift.topic]]
+name = "细节不进聊天"
+words = ["汉字上限", "500 汉字", "细节写进流水"]

@@ -1,0 +1,24 @@
+# qtcloud-hermes 的装载配置。
+#
+# 这是随包发布的缺省配置：只管规则表位置与默认筛选口径，不放个人落点。
+# 落点口径：命令行 --out > 环境变量 QTCLOUD_HERMES_OUT > 本文件 output.root > 报错退出。
+# 不设兜底默认目录——导出到哪里是使用者的决定，工具不替他猜。
+# 个人落点用 QTCLOUD_HERMES_CONFIG 指向自己的 config.toml，或放 ~/.config/qtcloud-hermes/config.toml。
+
+[output]
+# 归档目录。文件名由工具按 <YYYY-MM-DD>-<会话id>.md / .jsonl 生成。
+# root = "<ARCHIVE_DIR>"
+
+[rules]
+# 脱敏规则表（规则引擎读它，代码里不写死任何密钥形态）。
+file = "data/rules/secrets.toml"
+
+[memory]
+# 长期记忆的另一半：工作日志（提炼件）。qtcloud-hermes find 先查日志，再查归档原文。
+# journal_root = "<JOURNAL_DIR>"
+
+[select]
+# 默认来源；留空 = 不过滤来源（本机全部渠道）。
+source = ""
+# 默认排除已归档会话；已在库里标 archived=1 的会话不再重复导出。
+include_archived = false
