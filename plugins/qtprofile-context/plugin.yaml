@@ -1,0 +1,9 @@
+name: qtprofile-context
+version: 0.2.0
+description: "每轮注入长期记忆入口（qtcloud-hermes 归档清单与查法）与四段判断卡提醒；本会话没出过四段卡就想写文件/跑改状态的命令时，用 pre_tool_call 拦下。"
+author: iGuo
+kind: standalone
+provides_hooks:
+  - pre_llm_call
+  - post_llm_call
+  - pre_tool_call

@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## [Unreleased]
+
+### Added
+
+- `plugins/` 收进两个 Hermes 插件正本：`qtprofile-context`（长期记忆入口、判断卡提醒与 `pre_tool_call` 闸门；归档目录取环境变量或 qtcloud-hermes 配置 `output.root`）与 `qtfounder-report`（回复细节写进 qtcloud-work 产物、回复尾补定位串）
+- 文档：`docs/user-guide/plugins.md`
+
 ## [0.1.0] - 2026-12-25
 
 ### Added

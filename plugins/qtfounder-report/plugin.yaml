@@ -1,0 +1,8 @@
+name: qtfounder-report
+version: 0.2.0
+description: "回复只留「意义」：按段落判细节（数字带单位、路径/命令、文件名、指标词等命中 ≥2 个信号即判报表），停点之后的段落连同 <!--report--> 之后的内容以 qtcloud-work 产物形式写进工作区 hermes 的类别 journal（走 CLI 产物接口，不直接碰桶），回复尾巴补一行办公云口径定位串（量潮办公云 · 工作空间 hermes · 类别 journal · 文件 <产物名>）；切完再做一轮信息密度审计（可见部分残余细节段与汉字数复算，最多收紧两轮，整条为细节时留告警痕迹）；带「等你 / 要不要」这类待表态句的段落永远留在可见部分。"
+author: iGuo
+kind: standalone
+provides_hooks:
+  - transform_llm_output
+  - on_session_end

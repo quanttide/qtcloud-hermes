@@ -47,6 +47,10 @@ qtcloud-hermes skills verify-split <改后目录> <改前备份> --extra-pool <�
 
 退出码 0／1／2，全部支持 `--json`；口径与同题词在 `data/rules/skills.toml`（改规则不改代码）。判据见 [技能治理](docs/dev-guide/skill-governance.md)，用法见 [治理自己的技能库](docs/user-guide/skills.md)。
 
+## Hermes 插件
+
+`plugins/` 下是本仓维护的两个 Hermes 插件正本（standalone）：`qtprofile-context`（每轮注入长期记忆入口与判断卡提醒，没出卡就想改状态时拦下）与 `qtfounder-report`（回复细节抽成流水写进 `qtcloud-work`，回复尾补定位串）。它们不经 `uv tool install` 安装，软链进 `~/.hermes/plugins/` 再 `hermes plugins enable` 即可；用法与配置见 [插件](docs/user-guide/plugins.md)。
+
 ## 配
 
 随包缺省的 `data/config.toml` 只管规则表位置与默认筛选口径，不放个人落点。落点优先级：`--out` > 环境变量 `QTCLOUD_HERMES_OUT` > 配置文件 `output.root` > 报错，**没有兜底默认目录**——导出到哪里是使用者的决定。
@@ -65,6 +69,7 @@ data/                       应用装载的数据资产
     └── skills.toml         技能治理规则表（阈值、扫描根、同题词）
 docs/                       文档（dev-guide / user-guide）
 examples/                   可运行的使用示例
+plugins/                    Hermes 插件正本（qtprofile-context / qtfounder-report）
 scripts/                    开发与运行脚本
 src/qtcloud_hermes/         源码（paths / config / catalog / exporter / redact / memory / cli / skills）
 tests/                      测试

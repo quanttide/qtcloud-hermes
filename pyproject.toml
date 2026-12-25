@@ -30,6 +30,10 @@ packages = ["src/qtcloud_hermes"]
 line-length = 100
 target-version = "py311"
 
+[tool.ruff.lint.per-file-ignores]
+# Hermes 插件目录名按 Hermes 惯例带连字符，Python 模块名规则不适用
+"plugins/*/__init__.py" = ["N999"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
